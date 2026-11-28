@@ -1,6 +1,17 @@
 # Web Application Security Assessment Lab
 
-### A Hands-on Web Application Penetration Testing Project using OWASP Juice Shop & DVWA.
+### A Hands-on Web Application Penetration Testing Project using OWASP Juice Shop & DVWA
+
+**Author:** Hosam Ahmed Abd Elazeem Ibrahim  
+**GitHub:** [@ahosam3020](https://github.com/ahosam3020)
+
+---
+
+## Project Status
+
+**Status: Completed**
+
+---
 
 ## Project Overview
 
@@ -13,109 +24,88 @@ The purpose of this project is to develop practical penetration testing skills b
 
 The project follows a hands-on approach, combining vulnerability discovery, manual testing, exploitation, source code analysis, evidence collection, and remediation recommendations.
 
-## Project Objectives
+---
 
-- Understand common web application security vulnerabilities.
-- Practice manual penetration testing techniques.
-- Analyze HTTP requests and responses.
-- Understand and test common vulnerability classes.
-- Examine vulnerable source code and identify security weaknesses.
-- Evaluate security controls and compare testing results across security levels.
-- Document findings with evidence and remediation recommendations.
-- Develop professional penetration testing reports.
+## What Was Completed
 
-## Lab Applications
+### OWASP Juice Shop
+- Found the hidden Score Board
+- Successfully completed **10 challenges** (1-2 stars)
+- Full write-ups with payloads, technical analysis, impact, and remediation
 
-| Application | Purpose |
-|---|---|
-| OWASP Juice Shop | Practical web security challenges and vulnerability testing |
-| DVWA | Hands-on testing of common vulnerabilities at different security levels |
+### DVWA
+- Tested all required modules on **Low** security:
+  - Brute Force
+  - Command Injection
+  - SQL Injection
+  - XSS (Reflected)
+  - XSS (Stored)
+  - File Upload (leading to RCE)
+- Re-tested **SQL Injection** and **File Upload** on **Medium** security
+- Performed source code analysis using the "View Source" feature
+- Documented the differences in defenses and how they were bypassed
 
-## Testing Scope
+### Final Deliverables
+- Professional Penetration Test Report (Top 3 Findings)
+- Lessons Learned & Testing Log
+- Screenshots as evidence
+- Clean repository structure
 
-The project covers the following testing areas:
-
-- Authentication and Authorization
-- SQL Injection (SQLi)
-- Cross-Site Scripting (XSS)
-- Command Injection
-- File Upload Vulnerabilities
-- Brute Force Testing
-- Error Handling
-- Security Configuration Analysis
-- Source Code Review
-
-## Tools & Technologies
-
-The lab is designed around the following tools and technologies:
-
-- Ubuntu Linux
-- Docker
-- Git & GitHub
-- Burp Suite
-- Web Browser Developer Tools
-- Linux Command-Line Utilities
-
-Additional tools may be documented as they are introduced during testing.
-
-## Project Methodology
-
-The assessment follows these general phases:
-
-1. Lab Environment Preparation
-2. Application Deployment and Configuration
-3. Application Reconnaissance
-4. Vulnerability Identification
-5. Manual Testing and Exploitation
-6. Source Code Analysis
-7. Evidence Collection
-8. Risk Assessment
-9. Remediation Recommendations
-10. Technical Reporting
+---
 
 ## Repository Structure
 
-```text
 Web-Application-Security-Assessment-Lab/
+
 ├── Environment-Setup/
+
 ├── OWASP-Juice-Shop/
+
+│   └── Challenges/          # 10 detailed write-ups
+
 ├── DVWA/
+
+│   ├── Brute-Force/
+
+│   ├── Command-Injection/
+
+│   ├── SQL-Injection/
+
+│   ├── XSS/
+
+│   └── File-Upload/
+
 ├── Screenshots/
+
 ├── Final-Report/
+
+│   └── Penetration-Test-Report.md
+
 ├── Documentation/
-├── README.md
-└── .gitignore
-```
 
-## Documentation & Reporting
+│   ├── Testing-Methodology.md
 
-Each testing activity will be documented with:
+│   └── Lessons-Learned.md
 
-- Vulnerability description
-- Testing methodology
-- Relevant payloads
-- HTTP request and response evidence, where applicable
-- Technical analysis
-- Security impact
-- Severity assessment
-- Remediation recommendations
+└── README.mdText
+---
 
 ## Security Notice
 
 This project is conducted strictly for educational purposes within authorized, intentionally vulnerable lab environments.
 
-All testing activities are restricted to locally hosted applications and controlled lab systems.
+All testing activities were restricted to locally hosted applications and controlled lab systems (Docker containers on an isolated network).
 
-No unauthorized systems or production environments are within the scope of this project.
-
-## Project Status
-
-**Status: In Progress**
-
-Testing documentation, screenshots, vulnerability analysis, and final reports will be added as the project progresses.
+No unauthorized systems or production environments were targeted.
 
 ---
 
-**Author:** Hosam Ahmed Abd Elazeem Ibrahim
+## Top 3 Findings Summary
 
-**GitHub:** [@ahosam3020](https://github.com/ahosam3020)
+| # | Finding                                      | Severity  | Application |
+|---|----------------------------------------------|-----------|-------------|
+| 1 | Unrestricted File Upload → Remote Code Execution | Critical | DVWA        |
+| 2 | SQL Injection (Auth Bypass + Data Extraction) | High      | Juice Shop + DVWA |
+| 3 | Stored Cross-Site Scripting (XSS)            | High      | DVWA        |
+
+Full details are available in `Final-Report/Penetration-Test-Report.md`.
